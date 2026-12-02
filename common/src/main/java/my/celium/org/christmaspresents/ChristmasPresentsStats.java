@@ -33,6 +33,10 @@ public final class ChristmasPresentsStats {
         count("opened");
     }
 
+    static void naughty(Naughty prank) {
+        count("naughty_" + prank.id());
+    }
+
     private static void count(String what) {
         ModStats current = stats;
         if (current != null) {

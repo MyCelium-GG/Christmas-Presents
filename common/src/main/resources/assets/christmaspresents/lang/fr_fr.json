@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1er janv.",
   "christmaspresents.tooltip.lock": "Ne pas ouvrir avant le %s",
   "christmaspresents.too_early": "Pas de triche ! Il s'ouvre dans %s jours.",
-  "christmaspresents.too_early.tomorrow": "Pas de triche ! Il s'ouvre demain."
+  "christmaspresents.too_early.tomorrow": "Pas de triche ! Il s'ouvre demain.",
+  "christmaspresents.naughty.nice": "Gentil cadeau",
+  "christmaspresents.naughty.nice.tip": "Un cadeau normal.",
+  "christmaspresents.naughty.coal": "Coquin : charbon",
+  "christmaspresents.naughty.coal.tip": "Un morceau de charbon sort avec les cadeaux, dans un nuage de fumée. Personne ne le sait avant l'ouverture.",
+  "christmaspresents.naughty.snowball": "Coquin : boule de neige",
+  "christmaspresents.naughty.snowball.tip": "Une giclée de neige en pleine figure à l'ouverture. Personne ne le sait avant l'ouverture.",
+  "christmaspresents.naughty.jack_in_the_box": "Coquin : diable en boîte",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Ta tête jaillit sur un ressort et se moque d'eux. Personne ne le sait avant l'ouverture.",
+  "christmaspresents.naughty.coal.message": "Liste des vilains ! %s t'offre du charbon.",
+  "christmaspresents.naughty.snowball.message": "Boule de neige ! De la part de %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Bouh ! %s t'a eu.",
+  "christmaspresents.naughty.coal.item": "Charbon de la liste des vilains",
+  "christmaspresents.config.naughtyPresents": "Cadeaux coquins",
+  "christmaspresents.config.naughtyPresents.desc": "Les joueurs peuvent emballer des cadeaux coquins : du charbon, une boule de neige en pleine figure ou un diable en boîte. Personne n'est blessé. Désactivé : ils s'ouvrent comme des cadeaux normaux."
 }

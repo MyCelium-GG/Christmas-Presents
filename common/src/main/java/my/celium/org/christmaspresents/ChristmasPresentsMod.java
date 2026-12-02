@@ -35,7 +35,7 @@ public final class ChristmasPresentsMod {
     public static final String ID = "christmaspresents";
     public static final String MENU_TITLE = "container.christmaspresents.present";
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "Christmas Presents", "1.1.0")
+    public static final ModMetadata META = ModMetadata.builder(ID, "Christmas Presents", "1.2.0")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents")
             .updateUrl("https://wiki.mycelium-gg.org/updates/christmaspresents.json")
@@ -45,6 +45,7 @@ public final class ChristmasPresentsMod {
     public static ConfigValue<Boolean> enabled;
     public static ConfigValue<Boolean> onlyOnChristmas;
     public static ConfigValue<Boolean> anyoneCanOpen;
+    public static ConfigValue<Boolean> naughtyPresents;
 
     public static PacketDefinition<PresentPackets.Edit> edit;
     public static PacketDefinition<PresentPackets.Wrap> wrap;
@@ -86,6 +87,8 @@ public final class ChristmasPresentsMod {
                 "Presents can only be opened from December 24 to 26 (the server's date). Until then, opening one says how many days are left.");
         anyoneCanOpen = builder.booleanValue("anyoneCanOpen", false,
                 "Anyone can open any present, not only the player whose name is on it.");
+        naughtyPresents = builder.booleanValue("naughtyPresents", true,
+                "Players can wrap naughty presents: coal, a snowball in the face or a jack-in-the-box. Nobody gets hurt. Off: they open like normal presents.");
         config = builder.build();
         ChristmasPresentsStats.start();
     }
@@ -137,6 +140,10 @@ public final class ChristmasPresentsMod {
 
     static boolean onlyOnChristmas() {
         return onlyOnChristmas != null && onlyOnChristmas.get();
+    }
+
+    static boolean naughtyPresents() {
+        return naughtyPresents == null || naughtyPresents.get();
     }
 
     static boolean anyoneCanOpen() {

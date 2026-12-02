@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1. Jan.",
   "christmaspresents.tooltip.lock": "Nicht öffnen vor dem %s",
   "christmaspresents.too_early": "Nicht schummeln! Noch %s Tage bis zum Öffnen.",
-  "christmaspresents.too_early.tomorrow": "Nicht schummeln! Morgen darfst du es öffnen."
+  "christmaspresents.too_early.tomorrow": "Nicht schummeln! Morgen darfst du es öffnen.",
+  "christmaspresents.naughty.nice": "Braves Geschenk",
+  "christmaspresents.naughty.nice.tip": "Ein ganz normales Geschenk.",
+  "christmaspresents.naughty.coal": "Frech: Kohle",
+  "christmaspresents.naughty.coal.tip": "Mit den Geschenken kommt ein Stück Kohle heraus, in einer Rauchwolke. Niemand merkt es vor dem Öffnen.",
+  "christmaspresents.naughty.snowball": "Frech: Schneeball",
+  "christmaspresents.naughty.snowball.tip": "Beim Öffnen gibt es eine Ladung Schnee ins Gesicht. Niemand merkt es vor dem Öffnen.",
+  "christmaspresents.naughty.jack_in_the_box": "Frech: Springteufel",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Dein Kopf springt an einer Feder heraus und lacht sie aus. Niemand merkt es vor dem Öffnen.",
+  "christmaspresents.naughty.coal.message": "Liste der Unartigen! %s schenkt dir Kohle.",
+  "christmaspresents.naughty.snowball.message": "Schneeball! Mit Grüßen von %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Buh! %s hat dich erwischt.",
+  "christmaspresents.naughty.coal.item": "Kohle von der Liste der Unartigen",
+  "christmaspresents.config.naughtyPresents": "Freche Geschenke",
+  "christmaspresents.config.naughtyPresents.desc": "Spieler können freche Geschenke packen: Kohle, einen Schneeball ins Gesicht oder einen Springteufel. Niemand wird verletzt. Aus: Sie öffnen sich wie normale Geschenke."
 }

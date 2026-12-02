@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1 jan",
   "christmaspresents.tooltip.lock": "Não abrir antes de %s",
   "christmaspresents.too_early": "Nada de espiar! Abre em %s dias.",
-  "christmaspresents.too_early.tomorrow": "Nada de espiar! Abre amanhã."
+  "christmaspresents.too_early.tomorrow": "Nada de espiar! Abre amanhã.",
+  "christmaspresents.naughty.nice": "Presente bonzinho",
+  "christmaspresents.naughty.nice.tip": "Um presente normal.",
+  "christmaspresents.naughty.coal": "Travesso: carvão",
+  "christmaspresents.naughty.coal.tip": "Um pedaço de carvão sai junto com os presentes, numa nuvem de fumaça. Ninguém sabe até abrir.",
+  "christmaspresents.naughty.snowball": "Travesso: bola de neve",
+  "christmaspresents.naughty.snowball.tip": "Uma rajada de neve na cara ao abrir. Ninguém sabe até abrir.",
+  "christmaspresents.naughty.jack_in_the_box": "Travesso: caixa de surpresa",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Sua cabeça pula numa mola e ri da pessoa. Ninguém sabe até abrir.",
+  "christmaspresents.naughty.coal.message": "Lista dos travessos! %s te deu carvão.",
+  "christmaspresents.naughty.snowball.message": "Bola de neve! Cortesia de %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Buu! %s te pegou.",
+  "christmaspresents.naughty.coal.item": "Carvão da lista dos travessos",
+  "christmaspresents.config.naughtyPresents": "Presentes travessos",
+  "christmaspresents.config.naughtyPresents.desc": "Jogadores podem embrulhar presentes travessos: carvão, uma bola de neve na cara ou uma caixa de surpresa. Ninguém se machuca. Desligado: abrem como presentes normais."
 }

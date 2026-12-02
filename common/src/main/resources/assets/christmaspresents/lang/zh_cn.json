@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1月1日",
   "christmaspresents.tooltip.lock": "%s之前请勿打开",
   "christmaspresents.too_early": "不许偷看！还有%s天才能打开。",
-  "christmaspresents.too_early.tomorrow": "不许偷看！明天就能打开了。"
+  "christmaspresents.too_early.tomorrow": "不许偷看！明天就能打开了。",
+  "christmaspresents.naughty.nice": "乖孩子礼物",
+  "christmaspresents.naughty.nice.tip": "普通的礼物。",
+  "christmaspresents.naughty.coal": "调皮：煤炭",
+  "christmaspresents.naughty.coal.tip": "礼物里会冒着烟蹦出一块煤炭。打开之前没人知道。",
+  "christmaspresents.naughty.snowball": "调皮：雪球",
+  "christmaspresents.naughty.snowball.tip": "打开时一团雪扑到脸上。打开之前没人知道。",
+  "christmaspresents.naughty.jack_in_the_box": "调皮：惊喜盒",
+  "christmaspresents.naughty.jack_in_the_box.tip": "你的头装在弹簧上弹出来，冲他们大笑。打开之前没人知道。",
+  "christmaspresents.naughty.coal.message": "调皮名单！%s送了你煤炭。",
+  "christmaspresents.naughty.snowball.message": "雪球！来自%s的问候。",
+  "christmaspresents.naughty.jack_in_the_box.message": "吓！%s整到你了。",
+  "christmaspresents.naughty.coal.item": "调皮名单上的煤炭",
+  "christmaspresents.config.naughtyPresents": "调皮礼物",
+  "christmaspresents.config.naughtyPresents.desc": "玩家可以包装调皮礼物：煤炭、迎面雪球或惊喜盒。没有人会受伤。关闭：它们像普通礼物一样打开。"
 }

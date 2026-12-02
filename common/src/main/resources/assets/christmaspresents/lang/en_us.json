@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "Jan 1",
   "christmaspresents.tooltip.lock": "Do not open until %s",
   "christmaspresents.too_early": "No peeking! It opens in %s days.",
-  "christmaspresents.too_early.tomorrow": "No peeking! It opens tomorrow."
+  "christmaspresents.too_early.tomorrow": "No peeking! It opens tomorrow.",
+  "christmaspresents.naughty.nice": "Nice present",
+  "christmaspresents.naughty.nice.tip": "A normal present.",
+  "christmaspresents.naughty.coal": "Naughty: coal",
+  "christmaspresents.naughty.coal.tip": "A lump of coal comes out with the gifts, in a puff of smoke. Nobody knows until it opens.",
+  "christmaspresents.naughty.snowball": "Naughty: snowball",
+  "christmaspresents.naughty.snowball.tip": "A burst of snow in their face when it opens. Nobody knows until it opens.",
+  "christmaspresents.naughty.jack_in_the_box": "Naughty: jack-in-the-box",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Your head springs out on a spring and laughs at them. Nobody knows until it opens.",
+  "christmaspresents.naughty.coal.message": "Naughty list! %s gave you coal.",
+  "christmaspresents.naughty.snowball.message": "Snowball! Courtesy of %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Boo! %s got you.",
+  "christmaspresents.naughty.coal.item": "Coal from the Naughty List",
+  "christmaspresents.config.naughtyPresents": "Naughty presents",
+  "christmaspresents.config.naughtyPresents.desc": "Players can wrap naughty presents: coal, a snowball in the face or a jack-in-the-box. Nobody gets hurt. Off: they open like normal presents."
 }

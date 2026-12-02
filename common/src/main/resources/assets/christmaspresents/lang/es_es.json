@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1 ene",
   "christmaspresents.tooltip.lock": "No abrir hasta el %s",
   "christmaspresents.too_early": "¡Nada de espiar! Se abre en %s días.",
-  "christmaspresents.too_early.tomorrow": "¡Nada de espiar! Se abre mañana."
+  "christmaspresents.too_early.tomorrow": "¡Nada de espiar! Se abre mañana.",
+  "christmaspresents.naughty.nice": "Regalo bueno",
+  "christmaspresents.naughty.nice.tip": "Un regalo normal.",
+  "christmaspresents.naughty.coal": "Travieso: carbón",
+  "christmaspresents.naughty.coal.tip": "Sale un trozo de carbón con los regalos, en una nube de humo. Nadie lo sabe hasta abrirlo.",
+  "christmaspresents.naughty.snowball": "Travieso: bola de nieve",
+  "christmaspresents.naughty.snowball.tip": "Una ráfaga de nieve en la cara al abrirlo. Nadie lo sabe hasta abrirlo.",
+  "christmaspresents.naughty.jack_in_the_box": "Travieso: caja sorpresa",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Tu cabeza sale disparada con un muelle y se ríe. Nadie lo sabe hasta abrirlo.",
+  "christmaspresents.naughty.coal.message": "¡Lista de traviesos! %s te ha regalado carbón.",
+  "christmaspresents.naughty.snowball.message": "¡Bola de nieve! Cortesía de %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "¡Bu! %s te ha pillado.",
+  "christmaspresents.naughty.coal.item": "Carbón de la lista de traviesos",
+  "christmaspresents.config.naughtyPresents": "Regalos traviesos",
+  "christmaspresents.config.naughtyPresents.desc": "Los jugadores pueden envolver regalos traviesos: carbón, una bola de nieve en la cara o una caja sorpresa. Nadie sale herido. Desactivado: se abren como regalos normales."
 }

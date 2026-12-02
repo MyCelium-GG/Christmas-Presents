@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1 янв.",
   "christmaspresents.tooltip.lock": "Не открывать до %s",
   "christmaspresents.too_early": "Не подглядывай! Откроется через %s дн.",
-  "christmaspresents.too_early.tomorrow": "Не подглядывай! Откроется завтра."
+  "christmaspresents.too_early.tomorrow": "Не подглядывай! Откроется завтра.",
+  "christmaspresents.naughty.nice": "Хороший подарок",
+  "christmaspresents.naughty.nice.tip": "Обычный подарок.",
+  "christmaspresents.naughty.coal": "Шалость: уголь",
+  "christmaspresents.naughty.coal.tip": "Вместе с подарками выпадает уголёк в облаке дыма. Никто не узнает, пока не откроет.",
+  "christmaspresents.naughty.snowball": "Шалость: снежок",
+  "christmaspresents.naughty.snowball.tip": "При открытии в лицо летит снег. Никто не узнает, пока не откроет.",
+  "christmaspresents.naughty.jack_in_the_box": "Шалость: чёртик из коробки",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Твоя голова выскакивает на пружине и смеётся. Никто не узнает, пока не откроет.",
+  "christmaspresents.naughty.coal.message": "Список непослушных! %s дарит тебе уголь.",
+  "christmaspresents.naughty.snowball.message": "Снежок! С приветом от %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Бу! %s тебя разыграл.",
+  "christmaspresents.naughty.coal.item": "Уголь из списка непослушных",
+  "christmaspresents.config.naughtyPresents": "Шуточные подарки",
+  "christmaspresents.config.naughtyPresents.desc": "Игроки могут упаковывать шуточные подарки: уголь, снежок в лицо или чёртика из коробки. Никто не пострадает. Выключено: они открываются как обычные подарки."
 }

@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1 sty",
   "christmaspresents.tooltip.lock": "Nie otwierać przed %s",
   "christmaspresents.too_early": "Bez podglądania! Otworzysz go za %s dni.",
-  "christmaspresents.too_early.tomorrow": "Bez podglądania! Otworzysz go jutro."
+  "christmaspresents.too_early.tomorrow": "Bez podglądania! Otworzysz go jutro.",
+  "christmaspresents.naughty.nice": "Grzeczny prezent",
+  "christmaspresents.naughty.nice.tip": "Zwykły prezent.",
+  "christmaspresents.naughty.coal": "Niegrzeczny: węgiel",
+  "christmaspresents.naughty.coal.tip": "Razem z prezentami wypada bryłka węgla w chmurze dymu. Nikt nie wie, dopóki nie otworzy.",
+  "christmaspresents.naughty.snowball": "Niegrzeczny: śnieżka",
+  "christmaspresents.naughty.snowball.tip": "Przy otwarciu porcja śniegu prosto w twarz. Nikt nie wie, dopóki nie otworzy.",
+  "christmaspresents.naughty.jack_in_the_box": "Niegrzeczny: diabełek z pudełka",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Twoja głowa wyskakuje na sprężynie i się śmieje. Nikt nie wie, dopóki nie otworzy.",
+  "christmaspresents.naughty.coal.message": "Lista niegrzecznych! %s daje ci węgiel.",
+  "christmaspresents.naughty.snowball.message": "Śnieżka! Z pozdrowieniami od %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Bu! %s cię nabrał.",
+  "christmaspresents.naughty.coal.item": "Węgiel z listy niegrzecznych",
+  "christmaspresents.config.naughtyPresents": "Niegrzeczne prezenty",
+  "christmaspresents.config.naughtyPresents.desc": "Gracze mogą pakować niegrzeczne prezenty: węgiel, śnieżkę w twarz albo diabełka z pudełka. Nikomu nic się nie dzieje. Wyłączone: otwierają się jak zwykłe prezenty."
 }

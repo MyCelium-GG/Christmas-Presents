@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1月1日",
   "christmaspresents.tooltip.lock": "%sまで開けないでね",
   "christmaspresents.too_early": "のぞき見禁止! あと%s日で開けられます。",
-  "christmaspresents.too_early.tomorrow": "のぞき見禁止! 明日開けられます。"
+  "christmaspresents.too_early.tomorrow": "のぞき見禁止! 明日開けられます。",
+  "christmaspresents.naughty.nice": "いい子のプレゼント",
+  "christmaspresents.naughty.nice.tip": "ふつうのプレゼント。",
+  "christmaspresents.naughty.coal": "いたずら：石炭",
+  "christmaspresents.naughty.coal.tip": "煙と一緒に石炭がひとつ出てくる。開けるまで誰にも分からない。",
+  "christmaspresents.naughty.snowball": "いたずら：雪玉",
+  "christmaspresents.naughty.snowball.tip": "開けると顔に雪が飛んでくる。開けるまで誰にも分からない。",
+  "christmaspresents.naughty.jack_in_the_box": "いたずら：びっくり箱",
+  "christmaspresents.naughty.jack_in_the_box.tip": "あなたの頭がバネで飛び出して笑う。開けるまで誰にも分からない。",
+  "christmaspresents.naughty.coal.message": "悪い子リスト！%sから石炭のプレゼント。",
+  "christmaspresents.naughty.snowball.message": "雪玉！%sより。",
+  "christmaspresents.naughty.jack_in_the_box.message": "ばあ！%sにやられた。",
+  "christmaspresents.naughty.coal.item": "悪い子リストの石炭",
+  "christmaspresents.config.naughtyPresents": "いたずらプレゼント",
+  "christmaspresents.config.naughtyPresents.desc": "いたずらプレゼントを包めるようにする：石炭、顔に雪玉、びっくり箱。誰もけがをしない。オフ：ふつうのプレゼントとして開く。"
 }

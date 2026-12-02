@@ -81,4 +81,31 @@ class PresentLogicTest {
         assertEquals(PresentStyle.Pattern.PLAIN, PresentStyle.Pattern.of("nonsense"));
         assertEquals(0x123456, new PresentStyle(0xFF123456, 0, null, null, null).paper());
     }
+
+    @Test
+    void jackInTheBoxSpringsOutWithTheLidAndSettles() {
+        assertEquals(0f, Unwrap.jackReach(Unwrap.JACK_OUT), 1e-6);
+        float highest = 0;
+        for (float t = Unwrap.JACK_OUT; t < Unwrap.JACK_OUT + 10; t += 0.5f) {
+            highest = Math.max(highest, Unwrap.jackReach(t));
+        }
+        assertTrue(highest > Unwrap.JACK_REACH, "it overshoots before it settles");
+        assertEquals(Unwrap.JACK_REACH, Unwrap.jackReach(Unwrap.TICKS - Unwrap.APPROACH), 0.5f);
+        assertEquals(0f, Unwrap.jackSway(Unwrap.JACK_OUT), 1e-6);
+    }
+
+    @Test
+    void naughtyParsesAndFallsBackToNice() {
+        for (Naughty value : Naughty.values()) {
+            assertEquals(value, Naughty.of(value.id()));
+        }
+        assertEquals(Naughty.NICE, Naughty.of(""));
+        assertEquals(Naughty.NICE, Naughty.of("bogus"));
+    }
+
+    @Test
+    void snowballFrostNeverHurts() {
+        // Vanilla freezes damage from 140 ticks frozen.
+        assertTrue(PresentBlockEntity.FROST_TICKS < 140);
+    }
 }

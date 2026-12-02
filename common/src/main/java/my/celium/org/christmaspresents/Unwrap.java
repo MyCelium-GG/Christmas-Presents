@@ -97,6 +97,32 @@ public final class Unwrap {
         return Math.max(0, t - 18) * 0.18f;
     }
 
+    /** When the jack-in-the-box springs out, in unwrapping time: as the lid pops. */
+    public static final int JACK_OUT = 8;
+    /** How far the jack-in-the-box spring stretches when it settles, in pixels. */
+    public static final float JACK_REACH = 11;
+
+    /**
+     * How far the jack-in-the-box spring is stretched, in pixels: it shoots past its length and
+     * bounces until it settles at {@link #JACK_REACH}.
+     */
+    public static float jackReach(float t) {
+        float p = t - JACK_OUT;
+        if (p <= 0) {
+            return 0;
+        }
+        return JACK_REACH * (1 - (float) (Math.exp(-p / 5) * Math.cos(p * 0.75)));
+    }
+
+    /** The jack-in-the-box head's sway, radians: it wobbles on its spring and comes to rest. */
+    public static float jackSway(float t) {
+        float p = t - JACK_OUT;
+        if (p <= 0) {
+            return 0;
+        }
+        return (float) (Math.sin(p * 0.6) * 0.35 * Math.exp(-p / 12));
+    }
+
     /** Paper and lid scale at the very end: 1 normal, 0 gone. */
     public static float paperFade(float t) {
         return 1 - easeIn(clamp01((t - 32) / 8f));

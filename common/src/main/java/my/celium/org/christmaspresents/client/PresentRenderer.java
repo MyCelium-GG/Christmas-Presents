@@ -1,7 +1,9 @@
 package my.celium.org.christmaspresents.client;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.joml.Quaternionf;
 
@@ -9,6 +11,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import my.celium.org.christmaspresents.ChristmasPresentsMod;
 import my.celium.org.christmaspresents.Calendar;
+import my.celium.org.christmaspresents.Naughty;
 import my.celium.org.christmaspresents.PresentBlock;
 import my.celium.org.christmaspresents.PresentBlockEntity;
 import my.celium.org.christmaspresents.PresentStyle;
@@ -26,17 +29,25 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.phys.Vec3;
 
 /** Draws presents and plays their opening animation. */
 public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEntity, PresentRenderer.State> {
     private static final Identifier RIBBON = texture("ribbon");
     private static final Identifier TAG = texture("tag");
+    /** Spring steel for the jack-in-the-box, drawn with the ribbon texture. */
+    private static final int SPRING_COLOR = 0xFFB8BEC6;
+    private static final int COILS = 7;
+    /** Player heads by name, so the skin is looked up once and not every frame. */
+    private static final Map<String, ItemStack> HEADS = new HashMap<>();
 
     private final ItemModelResolver items;
     private final Font font;
@@ -63,7 +74,10 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
         boolean mine;
         String to = "";
         Calendar.Lock lock = Calendar.Lock.ANY_TIME;
+        Naughty naughty = Naughty.NICE;
         final List<ItemStackRenderState> gifts = new ArrayList<>();
+        final ItemStackRenderState jack = new ItemStackRenderState();
+        boolean hasJack;
     }
 
     @Override
@@ -83,7 +97,12 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
         state.mine = me != null && me.getUUID().equals(present.opener());
         state.to = present.to();
         state.lock = present.lock();
+        state.naughty = present.naughty();
         state.gifts.clear();
+        state.hasJack = state.naughty == Naughty.JACK_IN_THE_BOX && state.time >= Unwrap.APPROACH + Unwrap.JACK_OUT;
+        if (state.hasJack) {
+            items.updateForTopItem(state.jack, head(present.from()), ItemDisplayContext.GROUND, present.getLevel(), null, 0);
+        }
         if (state.time >= Unwrap.GIFTS) {
             int seed = (int) present.getBlockPos().asLong();
             for (ItemStack stack : present.gifts()) {
@@ -94,7 +113,23 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
                 items.updateForTopItem(gift, stack, ItemDisplayContext.GROUND, present.getLevel(), null, seed++);
                 state.gifts.add(gift);
             }
+            if (state.naughty == Naughty.COAL) {
+                ItemStackRenderState coal = new ItemStackRenderState();
+                items.updateForTopItem(coal, new ItemStack(Items.COAL), ItemDisplayContext.GROUND, present.getLevel(), null, seed);
+                state.gifts.add(coal);
+            }
         }
+    }
+
+    /** The wrapper's head, for the jack-in-the-box; a plain player head if the name is unknown. */
+    private static ItemStack head(String name) {
+        return HEADS.computeIfAbsent(name, n -> {
+            ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
+            if (!n.isEmpty()) {
+                stack.set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(n));
+            }
+            return stack;
+        });
     }
 
     @Override
@@ -131,6 +166,9 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
             submitTag(state, pose, collector, light);
         }
         submitGifts(state, unwrap, pose, collector, light);
+        if (state.hasJack) {
+            submitJack(state, unwrap, pose, collector, light);
+        }
         pose.popPose();
     }
 
@@ -180,7 +218,8 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
         float spin = Unwrap.giftSpin(unwrap);
         for (int i = 0; i < count; i++) {
             double angle = i * Math.PI * 2 / count + spin * 0.3;
-            float radius = count == 1 ? 0 : 3.2f;
+            // Around the jack-in-the-box's spring, if there is one.
+            float radius = state.hasJack ? 4.8f : count == 1 ? 0 : 3.2f;
             pose.pushPose();
             pose.translate((float) Math.cos(angle) * radius / 16f, (1.5f + rise) / 16f, (float) Math.sin(angle) * radius / 16f);
             ClientCompat.rotate(pose, new Quaternionf().rotationY(spin + i));
@@ -188,6 +227,33 @@ public final class PresentRenderer implements BlockEntityRenderer<PresentBlockEn
             state.gifts.get(i).submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
+    }
+
+    /**
+     * The jack-in-the-box: a spring of twisted coils shoots up out of the box with the wrapper's
+     * head on top, bounces, sways and settles; it goes away with the paper at the end.
+     */
+    private void submitJack(State state, float unwrap, PoseStack pose, SubmitNodeCollector collector, int light) {
+        float reach = Unwrap.jackReach(unwrap);
+        float fade = Unwrap.paperFade(unwrap);
+        if (fade <= 0) {
+            return;
+        }
+        pose.pushPose();
+        pose.scale(fade, fade, fade);
+        for (int i = 0; i < COILS; i++) {
+            pose.pushPose();
+            pose.translate(0, (1.5f + reach * (i + 1) / (COILS + 1)) / 16f, 0);
+            ClientCompat.rotate(pose, new Quaternionf().rotationY(i * 0.4f));
+            ClientCompat.part(collector, PresentModel.COIL, pose, RenderTypes.entityCutout(RIBBON), light,
+                    OverlayTexture.NO_OVERLAY, SPRING_COLOR);
+            pose.popPose();
+        }
+        pose.translate(0, (1.5f + reach + 3.5f) / 16f, 0);
+        ClientCompat.rotate(pose, new Quaternionf().rotationZ(Unwrap.jackSway(unwrap)));
+        pose.scale(1.6f, 1.6f, 1.6f);
+        state.jack.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
+        pose.popPose();
     }
 
     @Override

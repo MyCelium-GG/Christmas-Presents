@@ -47,5 +47,19 @@
   "christmaspresents.lock.new_year.date": "1 jan",
   "christmaspresents.tooltip.lock": "Niet openen voor %s",
   "christmaspresents.too_early": "Niet stiekem kijken! Nog %s dagen tot het open mag.",
-  "christmaspresents.too_early.tomorrow": "Niet stiekem kijken! Morgen mag het open."
+  "christmaspresents.too_early.tomorrow": "Niet stiekem kijken! Morgen mag het open.",
+  "christmaspresents.naughty.nice": "Lief cadeau",
+  "christmaspresents.naughty.nice.tip": "Een normaal cadeau.",
+  "christmaspresents.naughty.coal": "Stout: kolen",
+  "christmaspresents.naughty.coal.tip": "Er komt een stuk kolen mee uit, in een rookwolkje. Niemand weet het tot het opengaat.",
+  "christmaspresents.naughty.snowball": "Stout: sneeuwbal",
+  "christmaspresents.naughty.snowball.tip": "Een lading sneeuw in hun gezicht als het opengaat. Niemand weet het tot het opengaat.",
+  "christmaspresents.naughty.jack_in_the_box": "Stout: duveltje-uit-een-doosje",
+  "christmaspresents.naughty.jack_in_the_box.tip": "Je hoofd springt op een veer naar buiten en lacht ze uit. Niemand weet het tot het opengaat.",
+  "christmaspresents.naughty.coal.message": "Stoute lijst! %s geeft je kolen.",
+  "christmaspresents.naughty.snowball.message": "Sneeuwbal! Met de groeten van %s.",
+  "christmaspresents.naughty.jack_in_the_box.message": "Boe! %s had je te pakken.",
+  "christmaspresents.naughty.coal.item": "Kolen van de stoute lijst",
+  "christmaspresents.config.naughtyPresents": "Stoute cadeaus",
+  "christmaspresents.config.naughtyPresents.desc": "Spelers kunnen stoute cadeaus inpakken: kolen, een sneeuwbal in het gezicht of een duveltje-uit-een-doosje. Niemand raakt gewond. Uit: ze gaan open als normale cadeaus."
 }

@@ -46,6 +46,16 @@ final class PresentModel {
     final float tagWidth;
     private final float lidY;
 
+    /**
+     * One coil of the jack-in-the-box spring: a hollow square ring, half a pixel thick, centred
+     * on its own origin. The renderer stacks a few with a twist between them.
+     */
+    static final ModelPart COIL = part(CubeListBuilder.create()
+            .addBox(-2, -0.25f, -2, 4, 0.5f, 0.6f)
+            .addBox(-2, -0.25f, 1.4f, 4, 0.5f, 0.6f)
+            .addBox(-2, -0.25f, -1.4f, 0.6f, 0.5f, 2.8f)
+            .addBox(1.4f, -0.25f, -1.4f, 0.6f, 0.5f, 2.8f));
+
     static PresentModel of(PresentStyle.Shape shape) {
         return CACHE.computeIfAbsent(shape, PresentModel::new);
     }

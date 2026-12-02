@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0] - Unreleased
+
+### Added
+- Naughty presents: a new button in the wrapping menu turns a present into a prank. Nobody knows until it opens, nobody gets hurt and the gifts inside still come out.
+  - Coal: a lump of "Coal from the Naughty List", signed by you, pops out with the gifts in a puff of smoke.
+  - Snowball: a burst of snow in the opener's face, and the frost creeps over their screen for a moment.
+  - Jack-in-the-box: your own head springs out on a spring, bounces and laughs, and the opener jumps back.
+- `naughtyPresents` setting for servers (on by default). Off: naughty presents open like normal ones.
+
+### Changed
+- The wrapping menu is a little taller to fit the new button.
+
 ## [1.1.0] - 2026-11-26
 
 ### Added
