@@ -15,7 +15,8 @@
    - **Bow:** a classic bow, a big bow, a round rosette or a simple knot
    - Or press **Surprise me** for a random look
 4. Press **Opens** to pick when it may be opened: any time, Christmas Eve, Christmas Day or New Year
-5. Write the name of the player it is for in **To:**, and press **Wrap it!**
+5. Feeling naughty? Pick a **prank** (see below)
+6. Write the name of the player it is for in **To:**, and press **Wrap it!**
 
 ![The wrapping menu: five gift slots, paper and ribbon colours, pattern, box shape, bow, a live preview and the To field](https://wiki.mycelium-gg.org/christmaspresents/img/wrapping-menu.png)
 
@@ -31,11 +32,21 @@ Locked until Christmas? Then it stays shut even for you. Try anyway and it wobbl
 
 ![Five wrapped presents in different colours, shapes and bows, each with a name tag](https://wiki.mycelium-gg.org/christmaspresents/img/presents.png)
 
+## Naughty presents
+
+On the naughty list this year? Turn any present into a prank. It looks exactly like a normal one, so nobody knows until they open it:
+
+- **Coal:** a lump of "Coal from the Naughty List", signed by you, pops out in a puff of smoke
+- **Snowball:** a burst of snow right in their face, and frost creeps over their screen
+- **Jack-in-the-box:** your own head springs out of the box on a spring and laughs at them
+
+Nobody gets hurt, and any gifts you put inside still come out. Server owners can turn pranks off.
+
 ## Good to know
 
 - A present keeps everything when you break it: its gifts, look and name. Pick it up, carry it to the tree, place it again
 - Whoever wrapped a present can sneak + right-click it to unwrap it again and change something
-- Server settings: only open any present from December 24 to 26 (with a countdown until then), or let anyone open any present
+- Server settings: only open any present from December 24 to 26 (with a countdown until then), let anyone open any present, or turn naughty presents off
 - Works in singleplayer and on servers. Install it on the server and on every player's game
 - Fabric, Forge and NeoForge, Minecraft 26.1 to 26.3
 - Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Without it the game still starts, and Christmas Presents tells you in chat that Mycel is missing
