@@ -1,5 +1,6 @@
 package my.celium.org.christmaspresents;
 
+import my.celium.org.christmaspresents.compat.ModCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -80,7 +81,7 @@ public final class PresentPackets {
         present.wrap(player);
         player.closeContainer();
         player.level().playSound(null, packet.pos(), SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0f, 1.0f);
-        player.level().playSound(null, packet.pos(), SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.8f, 1.3f);
+        player.level().playSound(null, packet.pos(), ModCompat.woolPlace(), SoundSource.BLOCKS, 0.8f, 1.3f);
         ChristmasPresentsStats.wrapped();
     }
 

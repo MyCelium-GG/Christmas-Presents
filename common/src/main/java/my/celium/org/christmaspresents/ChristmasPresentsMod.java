@@ -1,5 +1,6 @@
 package my.celium.org.christmaspresents;
 
+import my.celium.org.christmaspresents.compat.ModCompat;
 import java.lang.reflect.Constructor;
 import java.util.List;
 
@@ -22,7 +23,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -63,8 +63,8 @@ public final class ChristmasPresentsMod {
         Mycel.registerMod(META);
 
         presentBlock = MycelRegistry.blocks(META).registerWithKey("present", key -> new PresentBlock(
-                BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_RED).strength(0.5f)
-                        .sound(SoundType.WOOL).noOcclusion()));
+                ModCompat.woolSounds(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.COLOR_RED).strength(0.5f))
+                        .noOcclusion()));
         presentItem = MycelRegistry.items(META).registerWithKey("present", key -> new BlockItem(presentBlock.get(),
                 new Item.Properties().setId(key).useBlockDescriptionPrefix().stacksTo(1)
                         .component(DataComponents.CUSTOM_MODEL_DATA, PresentItems.modelData(PresentStyle.DEFAULT))

@@ -33,4 +33,10 @@ final class ClientCompat {
     static Camera camera(Minecraft minecraft) {
         return minecraft.gameRenderer.mainCamera();
     }
+
+    /** Adds the present's renderer to vanilla's renderer list. */
+    static void registerPresentRenderer() {
+        my.celium.org.christmaspresents.mixin.client.BlockEntityRenderersInvoker.christmaspresents$register(
+                my.celium.org.christmaspresents.ChristmasPresentsMod.presentEntity(), PresentRenderer::new);
+    }
 }

@@ -1,5 +1,6 @@
 package my.celium.org.christmaspresents;
 
+import my.celium.org.christmaspresents.compat.ModCompat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -15,7 +16,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 /** The present as an item: its look in custom model data, and its tooltip. */
 public final class PresentItems {
     /** Hides the list of gifts inside from the tooltip, so a present stays a surprise. */
-    public static final TooltipDisplay HIDE_CONTENTS = new TooltipDisplay(false,
+    public static final TooltipDisplay HIDE_CONTENTS = ModCompat.hiding(
             new java.util.LinkedHashSet<>(Set.of(DataComponents.CONTAINER)));
 
     private PresentItems() {

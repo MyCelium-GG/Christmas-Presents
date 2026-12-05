@@ -12,7 +12,7 @@ import my.celium.org.christmaspresents.PresentPackets;
 import my.celium.org.christmaspresents.PresentStyle;
 import my.celium.org.network.MycelNetwork;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
+import my.celium.org.christmaspresents.compat.CompatWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -20,8 +20,8 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.christmaspresents.compat.CompatContainerScreen;
+import my.celium.org.christmaspresents.compat.Pipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -34,7 +34,7 @@ import net.minecraft.world.inventory.HopperMenu;
  * right everything about the look, a live preview and the name of whoever the present is for.
  * Every change is sent to the server straight away, so the real present changes too.
  */
-public final class PresentScreen extends AbstractContainerScreen<HopperMenu> {
+public final class PresentScreen extends CompatContainerScreen<HopperMenu> {
     private static final Identifier HOPPER = Identifier.withDefaultNamespace("textures/gui/container/hopper.png");
     private static final int PANEL_X = 180;
     private static final int PANEL_W = 140;
@@ -171,9 +171,9 @@ public final class PresentScreen extends AbstractContainerScreen<HopperMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HOPPER, leftPos, topPos, 0, 0, 176, 133, 256, 256);
+    protected void extractBg(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractBg(graphics, mouseX, mouseY, partialTick);
+        graphics.blit(Pipelines.TEXTURED, HOPPER, leftPos, topPos, 0, 0, 176, 133, 256, 256);
         int x = leftPos + PANEL_X;
         int y = topPos;
         panel(graphics, x, y, PANEL_W, 175);
@@ -206,7 +206,7 @@ public final class PresentScreen extends AbstractContainerScreen<HopperMenu> {
     }
 
     /** One colour square: paper colours on top, ribbon colours below. */
-    private final class Swatch extends AbstractWidget {
+    private final class Swatch extends CompatWidget {
         private final int color;
         private final boolean ribbon;
 
@@ -221,7 +221,7 @@ public final class PresentScreen extends AbstractContainerScreen<HopperMenu> {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             int border = selected() ? 0xFFFFFFFF : isHovered() ? 0xFFE0E0E0 : 0xFF555555;
             graphics.fill(getX(), getY(), getX() + width, getY() + height, border);
             graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, 0xFF000000 | color);

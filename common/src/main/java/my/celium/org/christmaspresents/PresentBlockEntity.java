@@ -1,5 +1,7 @@
 package my.celium.org.christmaspresents;
 
+import my.celium.org.christmaspresents.compat.CompatBlockEntity;
+import my.celium.org.christmaspresents.compat.ModCompat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -48,7 +50,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * opening starts, {@link #openStart} holds the game time it began; clients play {@link Unwrap}'s
  * animation from it and the server hands out the gifts at the end.
  */
-public final class PresentBlockEntity extends BlockEntity implements Container {
+public final class PresentBlockEntity extends CompatBlockEntity implements Container {
     public static final int SIZE = 5;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
@@ -173,7 +175,7 @@ public final class PresentBlockEntity extends BlockEntity implements Container {
         opener = player.getUUID();
         sync();
         serverLevel.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0f, 0.7f);
-        serverLevel.playSound(null, worldPosition, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.6f, 1.4f);
+        serverLevel.playSound(null, worldPosition, ModCompat.woolBreak(), SoundSource.BLOCKS, 0.6f, 1.4f);
         if (playedNaughty() == Naughty.NICE && !from.isEmpty() && !from.equalsIgnoreCase(player.getGameProfile().name())) {
             player.sendOverlayMessage(Component.translatable("christmaspresents.from_message", from)
                     .withStyle(ChatFormatting.GOLD));
@@ -250,12 +252,12 @@ public final class PresentBlockEntity extends BlockEntity implements Container {
             }
             case SNOWBALL -> {
                 serverLevel.playSound(null, worldPosition, SoundEvents.SNOW_GOLEM_SHOOT, SoundSource.BLOCKS, 1.0f, 0.8f);
-                serverLevel.playSound(null, worldPosition, SoundEvents.POWDER_SNOW_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+                serverLevel.playSound(null, worldPosition, ModCompat.powderSnowBreak(), SoundSource.BLOCKS, 1.0f, 1.0f);
                 double top = worldPosition.getY() + style().shape().height / 16.0 + 0.2;
                 serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, worldPosition.getX() + 0.5, top,
                         worldPosition.getZ() + 0.5, 40, 0.25, 0.3, 0.25, 0.08);
                 if (player != null && near(player)) {
-                    serverLevel.sendParticles(ParticleTypes.ITEM_SNOWBALL, player.getX(), player.getEyeY(), player.getZ(),
+                    serverLevel.sendParticles(ModCompat.snowballBits(), player.getX(), player.getEyeY(), player.getZ(),
                             30, 0.3, 0.3, 0.3, 0.1);
                     // Just below fully frozen: the frost covers the screen and melts away, no damage.
                     player.setTicksFrozen(Math.max(player.getTicksFrozen(), FROST_TICKS));
@@ -412,8 +414,7 @@ public final class PresentBlockEntity extends BlockEntity implements Container {
 
     /** Clients get the look always, but the gifts only once opening starts, so nobody can peek. */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+    protected void writeUpdateTag(TagValueOutput output) {
         saveLook(output);
         if (openStart >= 0) {
             ContainerHelper.saveAllItems(output, items, true);
@@ -422,7 +423,6 @@ public final class PresentBlockEntity extends BlockEntity implements Container {
         if (!wrapped || openStart >= 0) {
             output.putString("Naughty", playedNaughty().id());
         }
-        return output.buildResult();
     }
 
     // ---- item components: a picked-up present keeps everything

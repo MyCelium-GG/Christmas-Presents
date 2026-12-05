@@ -1,7 +1,6 @@
 package my.celium.org.christmaspresents.client;
 
 import my.celium.org.christmaspresents.ChristmasPresentsMod;
-import my.celium.org.christmaspresents.mixin.client.BlockEntityRenderersInvoker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -17,7 +16,7 @@ public final class ChristmasPresentsClient {
     /** Fabric's client entrypoint: registries are ready, so the renderer goes straight in. */
     public static void init() {
         hooks();
-        BlockEntityRenderersInvoker.christmaspresents$register(ChristmasPresentsMod.presentEntity(), PresentRenderer::new);
+        ClientCompat.registerPresentRenderer();
     }
 
     /** Client hooks that need no registry, for every loader. */

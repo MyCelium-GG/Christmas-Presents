@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/** Vanilla's own renderer list, the same on every loader. */
+/** Vanilla's own renderer list, the same on every loader (this copy: 26.1 to 26.3). */
 @Mixin(BlockEntityRenderers.class)
 public interface BlockEntityRenderersInvoker {
     @Invoker("register")
