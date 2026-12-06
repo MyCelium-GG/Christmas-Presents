@@ -85,16 +85,20 @@ public final class PresentPackets {
         ChristmasPresentsStats.wrapped();
     }
 
-    /** The present at {@code pos}, if this player has its wrapping menu open right next to it. */
+    /**
+     * The present at {@code pos}, if this player has ITS wrapping menu open right next to it. Any open
+     * hopper menu is not enough: a modified client could then restyle or wrap someone else's present
+     * while standing at a plain hopper nearby.
+     */
     private static PresentBlockEntity editable(ServerPlayer player, BlockPos pos) {
-        if (!(player.containerMenu instanceof HopperMenu) || !ChristmasPresentsMod.isModEnabled()) {
+        if (!(player.containerMenu instanceof HopperMenu menu) || !ChristmasPresentsMod.isModEnabled()) {
             return null;
         }
         if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) {
             return null;
         }
         if (player.level().getBlockEntity(pos) instanceof PresentBlockEntity present && !present.wrapped()
-                && !present.opening()) {
+                && !present.opening() && menu.getSlot(0).container == present) {
             return present;
         }
         return null;

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- A present's look, label and Wrap button can only be changed through that present's own wrapping menu. Before, a modified client with any hopper open nearby could change or wrap someone else's unfinished present.
+
 ## [1.2.0] - Unreleased
 
 ### Added
