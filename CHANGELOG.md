@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.0] - 2026-12-08
+
+### Added
+- Minecraft 26.4 support on Fabric. Forge and NeoForge follow as soon as they support 26.4.
+
+### Changed
+- Requires Mycel 1.8.0 or newer.
 
 ### Fixed
 - A present's look, label and Wrap button can only be changed through that present's own wrapping menu. Before, a modified client with any hopper open nearby could change or wrap someone else's unfinished present.
