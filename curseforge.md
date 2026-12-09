@@ -48,6 +48,6 @@ Nobody gets hurt, and any gifts you put inside still come out. Server owners can
 - Whoever wrapped a present can sneak + right-click it to unwrap it again and change something
 - Server settings: only open any present from December 24 to 26 (with a countdown until then), let anyone open any present, or turn naughty presents off
 - Works in singleplayer and on servers. Install it on the server and on every player's game
-- Fabric, Forge and NeoForge, Minecraft 26.1 to 26.3
+- Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it)
 - Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Without it the game still starts, and Christmas Presents tells you in chat that Mycel is missing
 - In 11 languages: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese and Simplified Chinese

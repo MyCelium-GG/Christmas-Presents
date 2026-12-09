@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents"><img src="https://img.shields.io/curseforge/dt/1820939?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.3-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.3"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/myceliumggs-christmas-presents/files"><img src="https://img.shields.io/badge/Minecraft-26.1%20--%2026.4-62B47A?style=flat-square" alt="Minecraft 26.1 to 26.4"></a>
   <img src="https://img.shields.io/badge/loaders-Fabric%2C%20Forge%2C%20NeoForge-1E88E5?style=flat-square" alt="Fabric, Forge, NeoForge">
   <img src="https://img.shields.io/badge/side-client%20%2B%20server-8E44AD?style=flat-square" alt="Client and server">
   <img src="https://img.shields.io/badge/Java-25-E76F00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 25">
@@ -41,4 +41,4 @@
 
 ![Good to know](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/1a3fa32560b3/docs/img/banners/good-to-know.svg)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/1a3fa32560b3/docs/img/banners/good-to-know-box.svg" alt="A present keeps everything when you break it: its gifts, look and name. Pick it up, carry it to the tree, place it again Whoever wrapped a present can sneak + right-click it to unwrap it again and change something Server settings: only open any present from December 24 to 26 (with a countdown until then), let anyone open any present, or turn naughty presents off Works in singleplayer and on server" width="100%">
+<img src="https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/banners/good-to-know-box.svg" alt="A present keeps everything when you break it: its gifts, look and name. Pick it up, carry it to the tree, place it again Whoever wrapped a present can sneak + right-click it to unwrap it again and change something Server settings: only open any present from December 24 to 26 (with a countdown until then), or let anyone open any present Works in singleplayer and on servers. Install it on the server" width="100%">
