@@ -5,6 +5,12 @@ plugins {
 
 description = rootProject.description
 
+// Version-specific code, one folder per Minecraft line (only where the lines differ), like common.
+def mcSources = file("src/mc/${minecraft_line}/java")
+if (mcSources.isDirectory()) {
+    sourceSets.main.java.srcDir(mcSources)
+}
+
 repositories {
     minecraft.mavenizer(it)
     maven fg.forgeMaven

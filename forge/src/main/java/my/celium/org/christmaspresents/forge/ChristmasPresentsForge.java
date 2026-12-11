@@ -12,7 +12,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
  */
 @Mod(ChristmasPresentsMod.ID)
 public final class ChristmasPresentsForge {
-    public ChristmasPresentsForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public ChristmasPresentsForge(FMLJavaModLoadingContext context) {
         if (!net.minecraftforge.fml.ModList.isLoaded("mycel")) {
             my.celium.org.christmaspresents.MissingMycel.logOnce();
             net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
@@ -25,7 +25,7 @@ public final class ChristmasPresentsForge {
         my.celium.org.christmaspresents.PresentGate.open();
         ChristmasPresentsMod.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientPresents.register();
+            ClientPresents.register(context.getModBusGroup());
         }
     }
 }
