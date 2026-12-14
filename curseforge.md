@@ -1,53 +1,58 @@
-# Christmas Presents
+![Christmas Presents](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/title.png)
 
-**Christmas Presents** lets you wrap real presents for your friends. Put up to five gifts inside, design the wrapping yourself, write who it is for, and leave it under the tree. When they open it, they walk up to it and unwrap it with their own hands: the bow comes undone, the lid flies off and the gifts rise out of the box.
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/christmaspresents/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
 
-![Unwrapping a present in first person: both hands lift the red lid off the box](https://wiki.mycelium-gg.org/christmaspresents/img/unwrapping.png)
+![Five wrapped presents in different colors, shapes and bows, each with a name tag](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/presents.png)
 
-## Wrap a present
+![What it does](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-what-it-does.png)
 
-1. Craft a **Present**: paper all around, with string at the top (P S P, P _ P, P P P)
-2. Place it and right-click it to open the wrapping menu
-3. Put up to **five gifts** in the slots, then pick the look:
-   - **Paper:** 16 colours, plain, striped, dotted or with stars
-   - **Ribbon:** 16 colours
-   - **Box:** cube, tall, wide or small
-   - **Bow:** a classic bow, a big bow, a round rosette or a simple knot
-   - Or press **Surprise me** for a random look
-4. Press **Opens** to pick when it may be opened: any time, Christmas Eve, Christmas Day or New Year
-5. Feeling naughty? Pick a **prank** (see below)
-6. Write the name of the player it is for in **To:**, and press **Wrap it!**
+#### Giving someone a gift in Minecraft usually means throwing an item at their feet. Christmas Presents lets you wrap it properly. You design the present, write who it's for and leave it under the tree, and they unwrap it with their own hands.
 
-![The wrapping menu: five gift slots, paper and ribbon colours, pattern, box shape, bow, a live preview and the To field](https://wiki.mycelium-gg.org/christmaspresents/img/wrapping-menu.png)
+![Wrap a present](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-wrap-a-present.png)
 
-Everyone nearby sees the present change while you design it, and a little tag on the front shows the name.
+#### Craft a Present from 7 paper and 1 string: paper all around, the string in the top middle and the center empty. Place it and right-click it to open the wrapping menu.
 
-## Open a present
+#### Put in up to five gifts and choose the look: 16 paper colors, plain or with stripes, dots or stars, a ribbon, four box shapes and four bows. If you can't decide, press **Surprise me**.
 
-Right-click a present with your name on it. You step up to it and open it with both hands, and the gifts pop out once the paper is gone. Your friends see you reach in too.
+#### Write the name of the player it's for and press **Wrap it!**. Everyone nearby sees the present change while you design it.
 
-If a present is not for you, it does not open: you get bumped back, the present wobbles and tells you whose it is. No peeking.
+![The wrapping menu: five gift slots, paper and ribbon colors, pattern, box shape, bow, a live preview and the To field](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/wrapping-menu.png)
 
-Locked until Christmas? Then it stays shut even for you. Try anyway and it wobbles and tells you how many days are left. The day is written on the name tag, so everyone knows when to come back.
+![Open a present](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-open-a-present.png)
 
-![Five wrapped presents in different colours, shapes and bows, each with a name tag](https://wiki.mycelium-gg.org/christmaspresents/img/presents.png)
+#### Right-click a present with your name on it. You step up to it, the bow comes undone, the lid flies off and the gifts rise out of the box.
 
-## Naughty presents
+#### If it's for someone else, it stays shut, wobbles and tells you whose it is. You can also lock a present until Christmas Eve, Christmas Day or New Year. Then it tells you how many days are left.
 
-On the naughty list this year? Turn any present into a prank. It looks exactly like a normal one, so nobody knows until they open it:
+![Unwrapping a present in first person: both hands lift the red lid off the box](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/unwrapping.png)
 
-- **Coal:** a lump of "Coal from the Naughty List", signed by you, pops out in a puff of smoke
-- **Snowball:** a burst of snow right in their face, and frost creeps over their screen
-- **Jack-in-the-box:** your own head springs out of the box on a spring and laughs at them
+![Naughty presents](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-naughty-presents.png)
 
-Nobody gets hurt, and any gifts you put inside still come out. Server owners can turn pranks off.
+#### Turn any present into a prank. It looks like a normal one until it's opened:
 
-## Good to know
+- **Coal**: a lump of coal from the naughty list, signed by you, in a puff of smoke
+- **Snowball**: snow right in the face, and frost on their screen
+- **Jack-in-the-box**: your own head jumps out on a spring and laughs
 
-- A present keeps everything when you break it: its gifts, look and name. Pick it up, carry it to the tree, place it again
-- Whoever wrapped a present can sneak + right-click it to unwrap it again and change something
-- Server settings: only open any present from December 24 to 26 (with a countdown until then), let anyone open any present, or turn naughty presents off
-- Works in singleplayer and on servers. Install it on the server and on every player's game
-- Minecraft 26.1 to 26.4 on Fabric and NeoForge, and 26.1 to 26.3 on Forge (26.4 follows once Forge supports it)
-- Requires [Mycel](https://www.curseforge.com/minecraft/mc-mods/mycel). Without it the game still starts, and Christmas Presents tells you in chat that Mycel is missing
-- In 11 languages: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese and Simplified Chinese
+#### Nobody gets hurt, and the gifts inside still come out. Server owners can turn pranks off.
+
+![Good to know](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-good-to-know.png)
+
+#### Break a present and it keeps its gifts, its look and its name, so you can carry it to another tree. Whoever wrapped it can sneak and right-click to unwrap it again and change something.
+
+![How to install](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-how-to-install.png)
+
+#### Put Christmas Presents and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. On a server, the server and every player need both mods.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+#### Every detail is on the wiki.
+
+[![Wiki](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-wiki.png)](https://wiki.mycelium-gg.org/christmaspresents/)[![Get Mycel](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-mycel.png)](https://www.curseforge.com/minecraft/mc-mods/mycel)
+
+![More from MyCelium](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/h-more-from-mycelium.png)
+
+[![Snowman](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-snowman.png)](https://www.curseforge.com/minecraft/mc-mods/snowman)[![Dark Mode](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-dark-mode.png)](https://www.curseforge.com/minecraft/mc-mods/dark-mode)[![Better Pets](https://raw.githubusercontent.com/MyCelium-GG/Christmas-Presents/main/docs/img/page/row-better-pets.png)](https://www.curseforge.com/minecraft/mc-mods/better-pets)
