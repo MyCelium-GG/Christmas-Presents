@@ -1,0 +1,2 @@
+{ "required": true, "package": "film.mixin", "compatibilityLevel": "JAVA_25",
+  "client": ["CameraMixin", "LoopRenderMixin", "IrisTimerMixin"], "injectors": { "defaultRequire": 0 } }

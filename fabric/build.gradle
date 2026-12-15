@@ -14,6 +14,18 @@ dependencies {
     // discovered via ServiceLoader; the mod calls Mycel.initialize() itself).
     // Declared as a real mod dependency in fabric.mod.json for production.
     localRuntime "${mycel_coordinates}"
+    localRuntime fileTree(dir: "${rootDir}/filmmods", include: '*.jar')
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'film'
+        enableGameTests = false
+        enableClientGameTests = true
+        clearRunDirectory = false
+        username = 'Steve'
+    }
 }
 
 loom {
