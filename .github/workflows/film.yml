@@ -1,0 +1,64 @@
+name: film
+# Renders the showcase video scenes for YouTube (branch showcase-video only, never released).
+on:
+  push:
+    branches: [showcase-video]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.j.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: j
+        run: echo "jobs=$(jq -c . film/jobs.json)" >> "$GITHUB_OUTPUT"
+  film:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.n }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: {distribution: temurin, java-version: 25}
+      - name: Iris, Sodium, Complementary, ffmpeg, the map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=fabric/build/run/clientGameTest
+          mkdir -p filmmods $RUN/shaderpacks $RUN/config $RUN/saves
+          curl -sfL -o filmmods/iris.jar "https://cdn.modrinth.com/data/YL57xq9U/versions/vTN4NRGW/iris-fabric-1.11.7%2Bmc26.3.jar"
+          curl -sfL -o filmmods/sodium.jar "$(curl -sf https://api.modrinth.com/v2/version/bAZQdGpg | jq -r '.files[0].url')"
+          curl -sfL -o $RUN/shaderpacks/c.zip https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip
+          printf 'enableShaders=true\nshaderPack=c.zip\n' > $RUN/config/iris.properties
+          TAG=$(gh release list -R "$GITHUB_REPOSITORY" --json tagName,isDraft,name -q '.[] | select(.isDraft and (.name | startswith("Video assets"))) | .tagName')
+          gh release download -R "$GITHUB_REPOSITORY" "$TAG" -p village.tar.gz -D /tmp
+          tar -xzf /tmp/village.tar.gz -C $RUN/saves
+          sudo apt-get update -q && sudo apt-get install -yq libegl1 libgles2 libgl1-mesa-dri libgbm1 libasound2t64 ffmpeg | tail -1
+      - name: Film
+        env:
+          FILM: ${{ matrix.film }}
+          FILM_SPOTS: ${{ matrix.spots }}
+          FILM_OUT: ${{ github.workspace }}/filmout
+          SDL_VIDEO_DRIVER: offscreen
+          SDL_VIDEODRIVER: offscreen
+          VK_ICD_FILENAMES: /nonexistent.json
+          VK_DRIVER_FILES: /nonexistent.json
+          LIBGL_ALWAYS_SOFTWARE: "true"
+        run: timeout 320m ./gradlew :fabric:runClientGameTest --no-daemon --console=plain
+      - if: always()
+        run: mkdir -p filmout && cp fabric/build/run/clientGameTest/logs/latest.log filmout/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.n }}
+          path: |
+            filmout
+            fabric/build/run/clientGameTest/crash-reports
+          if-no-files-found: ignore
