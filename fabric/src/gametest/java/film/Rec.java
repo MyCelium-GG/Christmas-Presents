@@ -46,8 +46,8 @@ public final class Rec {
     public void start(Path file, int w, int h) throws IOException {
         Files.createDirectories(file.getParent());
         ffmpeg = new ProcessBuilder("ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba",
-                "-s", w + "x" + h, "-r", String.valueOf(FPS), "-i", "-", "-vf", "vflip", "-c:v", "libx264", "-preset", "medium",
-                "-crf", "12", "-pix_fmt", "yuv420p", file.toString()).redirectErrorStream(true)
+                "-s", w + "x" + h, "-r", String.valueOf(FPS), "-i", "-", "-vf", "vflip", "-c:v", "libx264", "-preset", "veryfast",
+                "-crf", "10", "-pix_fmt", "yuv420p", file.toString()).redirectErrorStream(true)
                 .redirectOutput(ProcessBuilder.Redirect.INHERIT).start();
         out = ffmpeg.getOutputStream();
         meta = Files.newBufferedWriter(Path.of(file.toString().replaceAll("\\.mp4$", ".csv")));
@@ -102,7 +102,6 @@ public final class Rec {
         }
         buf.close();
         copy.flip();
-        frame++;
         return copy;
     }
 

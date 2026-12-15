@@ -102,7 +102,7 @@ public final class Film implements FabricClientGameTest {
                 System.out.println("FILM clicking '" + p[0] + "'");
                 ctx.getInput().setCursorPos(Double.parseDouble(p[1]), Double.parseDouble(p[2]));
                 ctx.waitTick();
-                ctx.getInput().pressMouse(0);
+                ctx.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
                 ctx.waitTicks(10);
             }
             if (i % 100 == 0) {
@@ -152,6 +152,13 @@ public final class Film implements FabricClientGameTest {
         }
     }
 
+    /** View distance in chunks: far for the aerial shots, short for close-ups (much faster to draw). */
+    void viewDistance(int chunks) {
+        ctx.runOnClient(mc -> mc.options.renderDistance().set(chunks));
+        ctx.waitTicks(5);
+        waitChunks();
+    }
+
     void hud(boolean on) {
         ctx.runOnClient(mc -> {
             if (mc.gui.hud.isHidden() == on) mc.gui.hud.toggle();
@@ -180,7 +187,7 @@ public final class Film implements FabricClientGameTest {
         BiConsumer<Minecraft, Double> frame = (mc, t) -> { };
         DoubleFunction<double[]> cursor;
         final List<Double> clicks = new ArrayList<>();
-        int warm = 24;
+        int warm = 10;
 
         Shot(String name, double seconds) {
             this.name = name;
@@ -206,35 +213,56 @@ public final class Film implements FabricClientGameTest {
         }
     }
 
+    /**
+     * Films a shot, or only part of it: FILM_PART="shot from to" (seconds) draws just that piece,
+     * so one shot can be split over many machines. Everything before the piece is still played
+     * (ticks, events, camera), only not drawn, so the piece starts in exactly the right state.
+     * Shots not named in FILM_PART are played without drawing anything.
+     */
     void film(Shot s) throws Exception {
-        Path file = out.resolve(s.name + ".mp4");
-        int ticks = (int) Math.ceil(s.seconds * 20);
-        Rec.clock = true;
-        // Settle: chunks, shader history (TAA) and lighting, on the opening frame.
-        for (int i = 0; i < s.warm; i++) {
-            if (s.cursor != null) {
-                double[] c = s.cursor.apply(0);
-                ctx.getInput().setCursorPos(c[0], c[1]);
+        String part = System.getenv().getOrDefault("FILM_PART", "").trim();
+        double from = 0, to = s.seconds;
+        boolean draw = true;
+        if (!part.isEmpty()) {
+            String[] a = part.split("\\s+");
+            draw = a[0].equals(s.name);
+            if (a.length > 2) {
+                from = Double.parseDouble(a[1]);
+                to = Math.min(s.seconds, Double.parseDouble(a[2]));
             }
-            if (i % 3 == 0) ctx.waitTick();
-            ctx.computeOnClient(mc -> {
-                s.frame.accept(mc, 0.0);
-                return Rec.draw(mc, 0);
-            });
-            Rec.skipLoop = true;
         }
-        // The events at tick 0 run before the clip starts, so the first frame already shows them.
-        rec.start(file, W, H);
-        long index = 0;
-        long started = System.nanoTime();
+        long first = Math.round(from * Rec.FPS), last = Math.round(to * Rec.FPS);
+        Path file = out.resolve(s.name + (part.isEmpty() || from == 0 && to >= s.seconds ? "" : String.format(Locale.ROOT, ".%05d", first)) + ".mp4");
+        int ticks = (int) Math.ceil((draw ? to : s.seconds) * 20);
+        Rec.clock = true;
+        Rec.skipLoop = true;
+        boolean started = false;
+        long index = 0, drawn = 0;
+        long t0 = System.nanoTime();
         for (int tick = 0; tick < ticks; tick++) {
             for (Runnable r : s.events.getOrDefault(tick, List.of())) r.run();
             ctx.waitTick();
-            for (int sub = 0; sub < Rec.SUB; sub++) {
+            for (int sub = 0; sub < Rec.SUB; sub++, index++) {
                 double t = (tick * Rec.SUB + sub) / (double) Rec.FPS;
                 float partial = sub / (float) Rec.SUB;
                 double[] c = s.cursor == null ? null : s.cursor.apply(t);
                 if (c != null) ctx.getInput().setCursorPos(c[0], c[1]);
+                Rec.frame = index;
+                if (!draw || index < first || index >= last) {
+                    ctx.runOnClient(mc -> s.frame.accept(mc, t));
+                    continue;
+                }
+                if (!started) {
+                    started = true;
+                    // Settle the shader history (TAA) and fresh chunks on this very frame.
+                    for (int i = 0; i < s.warm; i++) {
+                        ctx.computeOnClient(mc -> {
+                            s.frame.accept(mc, t);
+                            return Rec.draw(mc, partial);
+                        });
+                    }
+                    rec.start(file, W, H);
+                }
                 ByteBuffer px = ctx.computeOnClient(mc -> {
                     s.frame.accept(mc, t);
                     return Rec.draw(mc, partial);
@@ -242,16 +270,18 @@ public final class Film implements FabricClientGameTest {
                 boolean click = false;
                 for (double ct : s.clicks) if (t >= ct && t < ct + 0.12) click = true;
                 rec.note(c == null ? 0 : c[0], c == null ? 0 : c[1], c != null, click);
-                rec.write(px, index++);
+                rec.write(px, index);
+                drawn++;
             }
-            if (tick % 20 == 0) {
-                System.out.printf(Locale.ROOT, "FILM %s %d/%d ticks, %.1f s a frame%n", s.name, tick, ticks,
-                        (System.nanoTime() - started) / 1e9 / Math.max(1, index));
+            if (tick % 20 == 0 && drawn > 0) {
+                System.out.printf(Locale.ROOT, "FILM %s tick %d/%d, %.2f s a frame%n", s.name, tick, ticks, (System.nanoTime() - t0) / 1e9 / drawn);
             }
         }
-        rec.finish();
+        if (started) {
+            rec.finish();
+            System.out.println("FILM wrote " + file + " (" + drawn + " frames)");
+        }
         Rec.skipLoop = false;
-        System.out.println("FILM wrote " + file + " (" + index + " frames)");
     }
 
     // ------------------------------------------------------------------ scouting
@@ -279,6 +309,7 @@ public final class Film implements FabricClientGameTest {
             ByteBuffer px = null;
             for (int i = 0; i < 16; i++) {
                 ctx.waitTick();
+                Rec.frame++;
                 px = ctx.computeOnClient(mc -> Rec.draw(mc, 0));
                 Rec.skipLoop = true;
             }
