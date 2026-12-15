@@ -8,10 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.j.outputs.jobs }}
+      edit: ${{ steps.j.outputs.edit }}
     steps:
       - uses: actions/checkout@v7
       - id: j
-        run: echo "jobs=$(jq -c . film/jobs.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "jobs=$(jq -c . film/jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "edit=$(jq 'any(.[]; .film != "scout")' film/jobs.json)" >> "$GITHUB_OUTPUT"
   film:
     needs: plan
     runs-on: ubuntu-latest
@@ -68,8 +71,8 @@ jobs:
           if-no-files-found: ignore
 
   edit:
-    needs: film
-    if: ${{ !cancelled() && hashFiles('film/edit/edit.json') != '' }}
+    needs: [plan, film]
+    if: ${{ !cancelled() && needs.plan.outputs.edit == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
