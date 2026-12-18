@@ -13,9 +13,9 @@ public final class ClientPresents {
     private ClientPresents() {
     }
 
-    public static void register(BusGroup modBus) {
+    public static void register(BusGroup modBus, ModLoadingContext context) {
         my.celium.org.christmaspresents.client.ChristmasPresentsClient.hooks();
-        ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+        context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory(
                         (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent, ChristmasPresentsMod.ID)));
         PresentRenderers.register(modBus);

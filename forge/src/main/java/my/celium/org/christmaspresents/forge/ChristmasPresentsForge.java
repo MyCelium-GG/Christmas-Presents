@@ -25,7 +25,7 @@ public final class ChristmasPresentsForge {
         my.celium.org.christmaspresents.PresentGate.open();
         ChristmasPresentsMod.init();
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ClientPresents.register(context.getModBusGroup());
+            ClientPresents.register(context.getModBusGroup(), context);
         }
     }
 }
